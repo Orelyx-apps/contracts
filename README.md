@@ -4,7 +4,9 @@ The Solidity contracts behind [Orelyx](https://orelyx.vercel.app), a memecoin la
 that creates every coin and the token it deploys. Both can be rebuilt from the sources in this repository byte for byte,
 and the Launcher that runs on chain can be compared with the build (see [Reproduce the build](#reproduce-the-build)).
 
-## Deployed contracts
+## Deployed on Robinhood Chain
+
+The Launcher and the treasury are on Robinhood Chain mainnet (chain ID 4663). Each coin has its own `OrelyxToken`.
 
 | Contract | Chain | Address | Role |
 | :--- | :--- | :--- | :--- |
@@ -72,14 +74,23 @@ A plain ERC-20 with a fixed supply, built on OpenZeppelin `ERC20` 5.6.1.
 The runtime hash of the token is `0xc13e2614ccd75fa31743325673fa6673fdcaadbb282e367876dc295875fc6111`. The Orelyx app and
 [Orelyx-apps/verify](https://github.com/Orelyx-apps/verify) use it to recognise a coin.
 
-## Files
+## Layout
 
-| File | Contents |
+| Path | Contents |
 | :--- | :--- |
 | `src/OrelyxLauncher.sol`, `src/OrelyxToken.sol` | The sources |
 | `artifacts/OrelyxLauncher.json` | Compiler, ABI, creation bytecode, runtime length, immutable slots, masked runtime SHA-256 |
 | `artifacts/OrelyxToken.json` | Compiler, ABI, creation bytecode, runtime length, runtime keccak256 |
 | `scripts/reproduce.mjs` | Rebuilds the sources and compares them with the artifacts and with the chain |
+
+## Build and test
+
+Needs Node 20 or newer. No Foundry: the script uses `solc-js`.
+
+```bash
+npm ci
+npm test      # 11 tests: rebuild, ABI surface, fee constants
+```
 
 ## Reproduce the build
 
@@ -107,13 +118,12 @@ Reproduced: the sources build to the artifacts.
 with the build. The script exits with `0` when everything matches, `1` when something differs and `2` when the chain
 cannot be read. `npm test` runs the comparison with the artifacts and checks the ABI surface.
 
-## Chains
+## Related
 
-| Network | Chain ID |
-| :--- | ---: |
-| Robinhood Chain | 4663 |
-| Robinhood Chain development network | 46630 |
+- [interfaces](https://github.com/Orelyx-apps/interfaces): ABIs and addresses
+- [docs](https://github.com/Orelyx-apps/docs): how Orelyx works
+- [verify](https://github.com/Orelyx-apps/verify): checks that an address is the Launcher or a coin it launched
 
 ## License
 
-[MIT](LICENSE)
+MIT
